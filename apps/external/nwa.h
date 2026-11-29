@@ -20,9 +20,15 @@ struct NWAHeader {
   uint32_t m_footer;
 } __attribute__((packed));
 
+struct NWAExtendedInfo {
+  const char * m_appName;
+  const uint8_t * m_icon;
+};
+
 const NWAHeader * appAtIndex(size_t index);
 uint32_t executeApp(size_t index);
 size_t numberOfApps();
+NWAExtendedInfo extendedInfoAtIndex(size_t index);
 
 }
 }

@@ -5,7 +5,7 @@ HANDY_TARGETS_EXTENSIONS += dfu hex bin
 
 %_ram_map: %.$(EXE)
 	$(PYTHON) build/device/ram_map.py $(BUILD_DIR)/$<
-	
+
 $(eval $(call rule_for, \
   RAMSIZE, %_ram_map.png, %.elf, \
   $$(PYTHON) build/device/ram_map.py $$< $$@, \

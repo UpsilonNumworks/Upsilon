@@ -2,6 +2,7 @@
 #include "archive.h"
 #include "extapp_api.h"
 #include "../global_preferences.h"
+#include "kandinsky/color.h"
 #include <ion.h>
 
 #include <string.h>
@@ -123,11 +124,31 @@ uint32_t executeApp(size_t index) {
   return -1;
 }
 
+NWAExtendedInfo extendedInfoAtIndex(size_t index) {
+  const NWAHeader * header = appAtIndex(index);
+
+  return {
+    .m_appName = (const char *)header + header->m_appNameOffset,
+    .m_icon = (const uint8_t *)header + header->m_appIconOffset,
+  };
+}
 
 #else
 
+NWAHeader nwa_fake_app_header_content = {
+  .m_header = k_appHeaderMagik,
+  .m_apiLevel = 0,
+  .m_appNameOffset = sizeof(NWAHeader),
+  .m_appIconOffset = 0,
+  .m_entrypointOffset = 0,
+  .m_size = 20,
+  .m_footer = k_appHeaderMagik,
+};
+
+const char * nwa_fake_app_header_name = "NWA App";
+
 const NWAHeader * firstApp() {
-  return nullptr;
+  return &nwa_fake_app_header_content;
 }
 
 const NWAHeader * nextApp(const NWAHeader * appHeader) {
@@ -135,10 +156,20 @@ const NWAHeader * nextApp(const NWAHeader * appHeader) {
 }
 
 const NWAHeader * appAtIndex(size_t index) {
+  if (index == 0) {
+    return firstApp();
+  }
   return nullptr;
 }
 
 uint32_t executeApp(size_t index) {
+  if (index == 0) {
+    KDRect rect(10, 10, 300, 220);
+    Ion::Display::pushRectUniform(rect, KDColorGreen);
+    Ion::Keyboard::scan();
+    Ion::Timing::msleep(1000);
+    return 0;
+  }
   return -1;
 }
 
@@ -155,6 +186,21 @@ size_t numberOfApps() {
 
   return count;
 }
+
+NWAExtendedInfo extendedInfoAtIndex(size_t index) {
+  if (index == 0) {
+    return {
+      .m_appName = nwa_fake_app_header_name,
+      .m_icon = nullptr,
+    };
+  } else {
+    return {
+      .m_appName = nullptr,
+      .m_icon = nullptr,
+    };
+  }
+}
+
 
 }
 }
