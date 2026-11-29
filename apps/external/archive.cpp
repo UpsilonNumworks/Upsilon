@@ -192,7 +192,7 @@ bool executableAtIndex(size_t index, File &entry) {
 
 size_t numberOfExecutables() {
   if (!GlobalPreferences::sharedGlobalPreferences()->externalAppShown()) {
-    return false;
+    return 0;
   }
   File dummy;
   size_t count;

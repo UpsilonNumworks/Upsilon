@@ -190,6 +190,10 @@ NWAExtendedInfo extendedInfoAtIndex(size_t index) {
 #endif
 
 size_t numberOfApps() {
+  if (!GlobalPreferences::sharedGlobalPreferences()->externalAppShown()) {
+    return 0;
+  }
+
   const NWAHeader * appHeader = firstApp();
   size_t count = 0;
 
