@@ -10,8 +10,9 @@ namespace Bootloader {
 
 void __attribute__((noinline)) suspend() {
   Ion::Device::Power::internalFlashSuspend(true);
-  // Restore slotInfo magic header (broken on Epsilon, IDK why)
-  *(uint8_t *)0x20000000 = 0xBA;
+  // Restore slotInfo magic header (broken by the external flash driver, which edit sOperatingMode stored in SiRAM)
+  // Not required anymore since we're using ITCM as RAM instead of SRAM
+  // *(uint8_t *)0x20000000 = 0xBA;
 }
 
 void* Trampolines[TRAMPOLINES_COUNT]

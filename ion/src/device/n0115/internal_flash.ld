@@ -4,6 +4,8 @@ MEMORY {
   INTERNAL_FLASH (rx) : ORIGIN = 0x00200000, LENGTH = 64K
   INTERNAL_FLASH_AXIM (rx) : ORIGIN = 0x08000000, LENGTH = 64K
   SRAM (rw)  : ORIGIN = 0x20000000, LENGTH = 256K
+  /* We use ITCM as RAM to avoid conflicts with the slot's memory in trampolines */
+  ITCM (rw)  : ORIGIN = 0x00000000, LENGTH = 16K
 }
 
 STACK_SIZE = 32K;
@@ -82,7 +84,7 @@ SECTIONS {
     *(.data)
     *(.data.*)
     _data_section_end_ram = .;
-  } >SRAM AT> INTERNAL_FLASH
+  } >ITCM AT> INTERNAL_FLASH
 
   .trampolines_table : {
     . = ORIGIN(INTERNAL_FLASH) + TRAMPOLINES_OFFSET;
@@ -109,15 +111,16 @@ SECTIONS {
      * COMMON blocks. This can be disabled with -fno-common if needed. */
     *(COMMON)
     _bss_section_end_ram = .;
-  } >SRAM
+  } >ITCM
 
   .heap : {
     _heap_start = .;
     /* Note: We don't increment "." here, we set it. */
-    . = (ORIGIN(SRAM) + LENGTH(SRAM) - STACK_SIZE);
+    . = (ORIGIN(ITCM) + LENGTH(ITCM));
     _heap_end = .;
-  } >SRAM
+  } >ITCM
 
+  /* SRAM stays in SRAM as it won't conflict with the slot's memory */
   .stack : {
     . = ALIGN(8);
     _stack_end = .;
