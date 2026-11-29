@@ -2,12 +2,7 @@
 #include <ion.h>
 #include <kandinsky/ion_context.h>
 #include <escher/palette.h>//AND THIS
-#include "apps/home/controller.h"
-#ifdef HOME_DISPLAY_EXTERNALS
-#include "apps/external/external_icon.h"
-#include "apps/external/archive.h"
-#include <string.h>
-#endif
+
 
 //To store the Omega backgrounds, we use a specific file in the "OmegaBitMap" format.
 //Here is its header
@@ -44,7 +39,7 @@ void BackgroundView::drawRect(KDContext * ctx, KDRect rect) const {
   }
 
   OBMHeader* h = (OBMHeader*)m_data;
-  
+
   int yrectToImage = ctx->origin().y() - m_frame.y();
   int xrectToImage = ctx->origin().x() - m_frame.x();
 
@@ -59,7 +54,7 @@ void BackgroundView::updateDataValidity() {
     m_isDataValid = false;
     return;
   }
-  
+
   OBMHeader* h = (OBMHeader*)m_data;
   m_isDataValid = h->signature==466512775 && h->height==m_frame.height() && h->width==m_frame.width();
 }
