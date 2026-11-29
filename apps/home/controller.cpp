@@ -266,7 +266,11 @@ void Controller::willDisplayCellAtLocation(HighlightCell * cell, int i, int j) {
       appCell->setVisible(true);
     } else if (External::NWA::appAtIndex(appIndex - container->numberOfApps() - External::Archive::numberOfExecutables())) {
       const External::NWA::NWAExtendedInfo appInfo = External::NWA::extendedInfoAtIndex(appIndex - container->numberOfApps() - External::Archive::numberOfExecutables());
-      appCell->setExtAppDescriptor(appInfo.m_appName, appInfo.m_icon, appInfo.m_iconSize);
+      if (appInfo.m_iconSize == 0 || appInfo.m_icon == nullptr) {
+        appCell->setExtAppDescriptor(appInfo.m_appName, ImageStore::ExternalIcon);
+      } else {
+        appCell->setExtAppDescriptor(appInfo.m_appName, appInfo.m_icon, appInfo.m_iconSize);
+      }
     } else {
       appCell->setVisible(false);
     }
