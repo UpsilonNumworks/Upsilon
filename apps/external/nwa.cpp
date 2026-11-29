@@ -173,20 +173,6 @@ uint32_t executeApp(size_t index) {
   return -1;
 }
 
-#endif
-
-size_t numberOfApps() {
-  const NWAHeader * appHeader = firstApp();
-  size_t count = 0;
-
-  while (appHeader != nullptr) {
-    count++;
-    appHeader = nextApp(appHeader);
-  }
-
-  return count;
-}
-
 NWAExtendedInfo extendedInfoAtIndex(size_t index) {
   if (index == 0) {
     return {
@@ -199,6 +185,20 @@ NWAExtendedInfo extendedInfoAtIndex(size_t index) {
       .m_icon = nullptr,
     };
   }
+}
+
+#endif
+
+size_t numberOfApps() {
+  const NWAHeader * appHeader = firstApp();
+  size_t count = 0;
+
+  while (appHeader != nullptr) {
+    count++;
+    appHeader = nextApp(appHeader);
+  }
+
+  return count;
 }
 
 
