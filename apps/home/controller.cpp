@@ -271,6 +271,7 @@ void Controller::willDisplayCellAtLocation(HighlightCell * cell, int i, int j) {
       } else {
         appCell->setExtAppDescriptor(appInfo.m_appName, appInfo.m_icon, appInfo.m_iconSize);
       }
+      appCell->setVisible(true);
     } else {
       appCell->setVisible(false);
     }
