@@ -8,7 +8,7 @@ namespace Ion {
 namespace Device {
 namespace USB {
 
-void Calculator::PollAndReset(bool exitWithKeyboard, void * data) {
+void Calculator::PollAndReset(bool exitWithKeyboard, void * data, uint32_t externalAppsFlashStart) {
   char serialNumber[Ion::Device::SerialNumber::Length+1];
   Ion::Device::SerialNumber::copy(serialNumber);
 
@@ -34,7 +34,9 @@ void Calculator::PollAndReset(bool exitWithKeyboard, void * data) {
     c.detach();
   }
   if (c.resetOnDisconnect()) {
-    c.leave(c.addressPointer());
+    if (c.addressPointer() != externalAppsFlashStart) {
+      c.leave(c.addressPointer());
+    }
   }
 }
 
