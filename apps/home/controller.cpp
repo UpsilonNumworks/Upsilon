@@ -187,22 +187,6 @@ bool Controller::handleEvent(Ion::Events::Event event) {
     }
   }
 
-  #if HOME_DISPLAY_EXTERNALS
-  // Launch NWA app
-  // TODO: Integrate into home grid, like extapp (Upsilon) external apps
-  if (event == Ion::Events::Pi) {
-    External::NWA::executeApp(0);
-    ((App*)m_app)->redraw();
-    return true;
-  }
-
-  if (event == Ion::Events::Sqrt) {
-    External::NWA::executeApp(1);
-    ((App*)m_app)->redraw();
-    return true;
-  }
-  #endif
-
   return false;
 }
 
