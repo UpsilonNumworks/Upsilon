@@ -136,6 +136,7 @@ NWAExtendedInfo extendedInfoAtIndex(size_t index) {
   return {
     .m_appName = (const char *)header + header->m_appNameOffset,
     .m_icon = (const uint8_t *)header + header->m_appIconOffset,
+    .m_iconSize = header->m_appIconSize,
   };
 }
 
@@ -189,6 +190,7 @@ NWAExtendedInfo extendedInfoAtIndex(size_t index) {
     return {
       .m_appName = nullptr,
       .m_icon = nullptr,
+      .m_iconSize = 0,
     };
   }
 }
