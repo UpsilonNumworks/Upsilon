@@ -39,7 +39,10 @@ const NWAHeader * firstApp() {
   }
 
   const NWAHeader * appHeader = reinterpret_cast<const NWAHeader*>(Ion::externalAppsFlashStart());
-  return appHeader;
+  if (isSane(appHeader)) {
+    return appHeader;
+  }
+  return nullptr;
 }
 
 const NWAHeader * nextApp(const NWAHeader * appHeader) {
@@ -52,7 +55,10 @@ const NWAHeader * nextApp(const NWAHeader * appHeader) {
   // was exactly one sector, for example)
   if (endofAppAddress == roundedEndOfAppAddress) {
     const NWAHeader * nextAppHeader = (const NWAHeader *)roundedEndOfAppAddress;
-    return nextAppHeader;
+    if (isSane(nextAppHeader)) {
+      return nextAppHeader;
+    }
+    return nullptr;
   }
 
   // Otherwise, skip the partially filled sector
