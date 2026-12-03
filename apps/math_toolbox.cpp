@@ -155,9 +155,9 @@ constexpr ToolboxMessageTree unitDistanceFoot = ToolboxMessageTree::Leaf(I18n::M
 constexpr ToolboxMessageTree unitDistanceYard = ToolboxMessageTree::Leaf(I18n::Message::UnitDistanceYardSymbol, I18n::Message::UnitDistanceYard);
 constexpr ToolboxMessageTree unitDistanceMile = ToolboxMessageTree::Leaf(I18n::Message::UnitDistanceMileSymbol, I18n::Message::UnitDistanceMile);
 
-const ToolboxMessageTree * unitDistanceMeterChildren[] = {&unitDistanceMeterPico, &unitDistanceMeterNano, &unitDistanceMeterMicro, &unitDistanceMeterMilli, &unitDistanceMeterCenti, &unitDistanceMeter, &unitDistanceMeterKilo};
+const ToolboxMessageTree * const unitDistanceMeterChildren[] = {&unitDistanceMeterPico, &unitDistanceMeterNano, &unitDistanceMeterMicro, &unitDistanceMeterMilli, &unitDistanceMeterCenti, &unitDistanceMeter, &unitDistanceMeterKilo};
 const ToolboxMessageTree unitDistanceMeterNode = ToolboxMessageTree::Node(I18n::Message::UnitMetricMenu, unitDistanceMeterChildren);
-const ToolboxMessageTree * unitDistanceChildrenForImperialToolbox[] = {
+const ToolboxMessageTree * const unitDistanceChildrenForImperialToolbox[] = {
   &unitDistanceInch,
   &unitDistanceFoot,
   &unitDistanceYard,
@@ -167,9 +167,9 @@ const ToolboxMessageTree * unitDistanceChildrenForImperialToolbox[] = {
   &unitDistanceParsec,
   &unitDistanceMeterNode
 };
-const ToolboxMessageTree * unitDistanceImperialChildren[] = {&unitDistanceInch, &unitDistanceFoot, &unitDistanceYard, &unitDistanceMile};
+const ToolboxMessageTree * const unitDistanceImperialChildren[] = {&unitDistanceInch, &unitDistanceFoot, &unitDistanceYard, &unitDistanceMile};
 const ToolboxMessageTree unitDistanceImperialNode = ToolboxMessageTree::Node(I18n::Message::UnitImperialMenu, unitDistanceImperialChildren);
-const ToolboxMessageTree * unitDistanceChildrenForMetricToolbox[] = {
+const ToolboxMessageTree * const unitDistanceChildrenForMetricToolbox[] = {
   &unitDistanceMeterPico,
   &unitDistanceMeterNano,
   &unitDistanceMeterMicro,
@@ -196,18 +196,18 @@ constexpr ToolboxMessageTree unitMassPound = ToolboxMessageTree::Leaf(I18n::Mess
 constexpr ToolboxMessageTree unitMassShortTon = ToolboxMessageTree::Leaf(I18n::Message::UnitMassShortTonSymbol, I18n::Message::UnitMassShortTon);
 constexpr ToolboxMessageTree unitMassLongTon = ToolboxMessageTree::Leaf(I18n::Message::UnitMassLongTonSymbol, I18n::Message::UnitMassLongTon);
 
-const ToolboxMessageTree * unitMassGramChildren[] = {&unitMassGramMicro, &unitMassGramMilli, &unitMassGram, &unitMassGramKilo, &unitMassTonne};
+const ToolboxMessageTree * const unitMassGramChildren[] = {&unitMassGramMicro, &unitMassGramMilli, &unitMassGram, &unitMassGramKilo, &unitMassTonne};
 const ToolboxMessageTree unitMassGramNode = ToolboxMessageTree::Node(I18n::Message::UnitMetricMenu, unitMassGramChildren);
-const ToolboxMessageTree * unitMassChildrenForImperialToolbox[] = {
+const ToolboxMessageTree * const unitMassChildrenForImperialToolbox[] = {
   &unitMassOunce,
   &unitMassPound,
   &unitMassShortTon,
   &unitMassLongTon,
   &unitMassGramNode
 };
-const ToolboxMessageTree * unitMassImperialChildren[] = {&unitMassOunce, &unitMassPound, &unitMassShortTon, &unitMassLongTon};
+const ToolboxMessageTree * const unitMassImperialChildren[] = {&unitMassOunce, &unitMassPound, &unitMassShortTon, &unitMassLongTon};
 const ToolboxMessageTree unitMassImperialNode = ToolboxMessageTree::Node(I18n::Message::UnitImperialMenu, unitMassImperialChildren);
-const ToolboxMessageTree * unitMassChildrenForMetricToolbox[] = {
+const ToolboxMessageTree * const unitMassChildrenForMetricToolbox[] = {
   &unitMassGramMicro,
   &unitMassGramMilli,
   &unitMassGram,
@@ -358,9 +358,9 @@ constexpr ToolboxMessageTree unitVolumePint = ToolboxMessageTree::Leaf(I18n::Mes
 constexpr ToolboxMessageTree unitVolumeQuart = ToolboxMessageTree::Leaf(I18n::Message::UnitVolumeQuartSymbol, I18n::Message::UnitVolumeQuart);
 constexpr ToolboxMessageTree unitVolumeGallon = ToolboxMessageTree::Leaf(I18n::Message::UnitVolumeGallonSymbol, I18n::Message::UnitVolumeGallon);
 
-const ToolboxMessageTree * unitVolumeLiterChildren[] = {&unitVolumeLiterMilli, &unitVolumeLiterCenti, &unitVolumeLiterDeci, &unitVolumeLiter};
+const ToolboxMessageTree * const unitVolumeLiterChildren[] = {&unitVolumeLiterMilli, &unitVolumeLiterCenti, &unitVolumeLiterDeci, &unitVolumeLiter};
 const ToolboxMessageTree unitVolumeLiterNode = ToolboxMessageTree::Node(I18n::Message::UnitMetricMenu, unitVolumeLiterChildren);
-const ToolboxMessageTree * unitVolumeChildrenForImperialToolbox[] = {
+const ToolboxMessageTree * const unitVolumeChildrenForImperialToolbox[] = {
   &unitVolumeTeaspoon,
   &unitVolumeTablespoon,
   &unitVolumeFluidOunce,
@@ -370,9 +370,9 @@ const ToolboxMessageTree * unitVolumeChildrenForImperialToolbox[] = {
   &unitVolumeGallon,
   &unitVolumeLiterNode
 };
-const ToolboxMessageTree * unitVolumeImperialChildren[] = {&unitVolumeTeaspoon, &unitVolumeTablespoon, &unitVolumeFluidOunce, &unitVolumeCup, &unitVolumePint, &unitVolumeQuart, &unitVolumeGallon};
+const ToolboxMessageTree * const unitVolumeImperialChildren[] = {&unitVolumeTeaspoon, &unitVolumeTablespoon, &unitVolumeFluidOunce, &unitVolumeCup, &unitVolumePint, &unitVolumeQuart, &unitVolumeGallon};
 const ToolboxMessageTree unitVolumeImperialNode = ToolboxMessageTree::Node(I18n::Message::UnitImperialMenu, unitVolumeImperialChildren);
-const ToolboxMessageTree * unitVolumeChildrenForMetricToolbox[] = {
+const ToolboxMessageTree * const unitVolumeChildrenForMetricToolbox[] = {
   &unitVolumeLiterMilli,
   &unitVolumeLiterCenti,
   &unitVolumeLiterDeci,

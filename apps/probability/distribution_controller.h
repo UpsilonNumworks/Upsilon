@@ -44,7 +44,7 @@ private:
   Cell m_cells[k_numberOfCells];
   SelectableTableView m_selectableTableView;
   ContentView m_contentView;
-  I18n::Message * m_messages;
+  const I18n::Message * m_messages;
   Distribution * m_distribution;
   ParametersController * m_parametersController;
 

@@ -47,7 +47,7 @@ void DistributionController::ContentView::layoutSubviews(bool force) {
   m_selectableTableView->setFrame(KDRect(0, titleHeight, bounds().width(),  bounds().height()-titleHeight), force);
 }
 
-static I18n::Message sMessages[] = {
+const I18n::Message sMessages[] = {
   I18n::Message::Binomial,
   I18n::Message::Uniforme,
   I18n::Message::Exponential,

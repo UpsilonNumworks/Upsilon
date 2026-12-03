@@ -16,8 +16,8 @@ public:
   bool isNull() const { return (m_label == (I18n::Message)0); }
 protected:
   I18n::Message m_label;
-  const int m_numberOfChildren;
-};
+  const int16_t m_numberOfChildren;
+} __attribute__((packed));
 
 #endif
 

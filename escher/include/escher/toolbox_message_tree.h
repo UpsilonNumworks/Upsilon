@@ -27,7 +27,7 @@ public:
         true);
   }
   template <int N>
-  constexpr static ToolboxMessageTree Node(I18n::Message label, const ToolboxMessageTree * (&children)[N], bool fork = false) {
+  constexpr static ToolboxMessageTree Node(I18n::Message label, const ToolboxMessageTree * const (&children)[N], bool fork = false) {
     return ToolboxMessageTree(
         label,
         (I18n::Message)0,
@@ -56,7 +56,7 @@ private:
     m_multiLine(multiLine),
     m_numberOfLines(numberOfLines)
   {}
-  constexpr ToolboxMessageTree(I18n::Message label, I18n::Message text, I18n::Message insertedText, const ToolboxMessageTree ** children, int numberOfChildren, bool stripInsertedText, bool multiLine = false, uint8_t numberOfLines = 1) :
+  constexpr ToolboxMessageTree(I18n::Message label, I18n::Message text, I18n::Message insertedText, const ToolboxMessageTree * const * children, int numberOfChildren, bool stripInsertedText, bool multiLine = false, uint8_t numberOfLines = 1) :
     MessageTree(label, numberOfChildren),
     m_children(children),
     m_text(text),
@@ -71,17 +71,18 @@ private:
   public:
     constexpr Children(const ToolboxMessageTree * children) : m_direct(children) {}
     constexpr Children(const ToolboxMessageTree ** children) : m_indirect(children) {}
+    constexpr Children(const ToolboxMessageTree * const * children) : m_indirect(children) {}
     const ToolboxMessageTree * m_direct;
-    const ToolboxMessageTree ** m_indirect;
-  };
+    const ToolboxMessageTree * const * m_indirect;
+  } __attribute__((packed));
   const Children m_children;
   I18n::Message m_text;
   I18n::Message m_insertedText;
-  bool m_stripInsertedText;
-  const bool m_childrenConsecutive;
-  bool m_multiLine;
+  bool m_stripInsertedText : 1;
+  const bool m_childrenConsecutive : 1;
+  bool m_multiLine : 1;
   uint8_t m_numberOfLines;
-};
+} __attribute__((packed));
 
 #endif
 
