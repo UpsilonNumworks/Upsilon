@@ -411,7 +411,7 @@ jobs:
         run: |
           cp -r output/release/simulator/windows/epsilon.exe binfiles/binaries/dev/simulator
           cd binfiles
-          git add -A
+          git add binfiles/binaries/dev/simulator/epsilon.exe
           git config --global user.email "ci@github.com"
           git config --global user.name "GitHub Upsilon CI"
           git pull
