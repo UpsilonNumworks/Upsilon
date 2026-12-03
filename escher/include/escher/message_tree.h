@@ -17,7 +17,11 @@ public:
 protected:
   I18n::Message m_label;
   const int16_t m_numberOfChildren;
+#ifdef __3DS__
+};
+#else
 } __attribute__((packed));
+#endif
 
 #endif
 

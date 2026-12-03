@@ -74,7 +74,11 @@ private:
     constexpr Children(const ToolboxMessageTree * const * children) : m_indirect(children) {}
     const ToolboxMessageTree * m_direct;
     const ToolboxMessageTree * const * m_indirect;
+  #ifdef __3DS__
+  };
+  #else
   } __attribute__((packed));
+  #endif
   const Children m_children;
   I18n::Message m_text;
   I18n::Message m_insertedText;
@@ -82,7 +86,11 @@ private:
   const bool m_childrenConsecutive : 1;
   bool m_multiLine : 1;
   uint8_t m_numberOfLines;
+#ifdef __3DS__
+};
+#else
 } __attribute__((packed));
+#endif
 
 #endif
 
