@@ -5,7 +5,7 @@
  *
  * Developed at SunPro, a Sun Microsystems, Inc. business.
  * Permission to use, copy, modify, and distribute this
- * software is freely granted, provided that this notice 
+ * software is freely granted, provided that this notice
  * is preserved.
  * ====================================================
  */
@@ -371,7 +371,7 @@ extern int   __ieee754_rem_pio2f(float,float*);
 extern float __kernel_sinf(float,float,int);
 extern float __kernel_cosf(float,float);
 extern float __kernel_tanf(float,float,int);
-extern int   __kernel_rem_pio2f(float*,float*,int,int,int,const int*);
+extern int   __kernel_rem_pio2f(float*,float*,int,int,int,const uint8_t*);
 
 /* long double precision kernel functions */
 long double __kernel_sinl(long double, long double, int);
