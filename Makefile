@@ -27,7 +27,9 @@ ifeq (${MODEL}, n0100)
   endif
 endif
 
-ifeq ($(filter reader,$(apps_list)),)
+#ifeq ($(filter reader,$(apps_list)),)
+# apps_list est pas mise a jour avec le EPSILONB_APPS
+ifneq (${MODEL}, n0100)
   HAS_READER := 1
 endif
 

@@ -106,8 +106,8 @@ kandinsky_src += $(addprefix kandinsky/fonts/, \
 default_kandinsky_src = $(kandinsky_src)
 simple_kandinsky_src = $(kandinsky_src)
 
-$(eval $(call raster_font,SmallFont,SmallFontSimple,0,12,7,14))
-$(eval $(call raster_font,LargeFont,LargeFontSimple,0,16,10,18))
-$(eval $(call raster_font,ItalicSmallFont,ItalicSmallFontSimple,0,12,7,14))
-$(eval $(call raster_font,ItalicLargeFont,ItalicLargeFontSimple,0,16,10,18))
+$(eval $(call raster_font,SmallFont,SmallFont,0,12,7,14))
+$(eval $(call raster_font,LargeFont,LargeFont,0,16,10,18))
+$(eval $(call raster_font,ItalicSmallFont,ItalicSmallFont,0,12,7,14))
+$(eval $(call raster_font,ItalicLargeFont,ItalicLargeFont,0,16,10,18))
 endif
